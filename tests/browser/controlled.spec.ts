@@ -1,0 +1,12 @@
+import {test,expect} from '@playwright/test';
+test('missing agent never submits',async({page})=>{await page.goto('/');await page.getByRole('button',{name:'Send to controlled demo'}).click();await expect(page.getByTestId('response')).toHaveCount(0);await expect(page.getByRole('alert')).toContainText('Endpoint unavailable',{timeout:20000});});
+// Explicit test-only transport stub. These tests exercise the cooperative page gate, not native installation.
+for(const path of ['mouse','keyboard','programmatic'])test(`pending native check blocks ${path} submission`,async({page})=>{
+ await page.addInitScript(()=>{window.addEventListener('message',e=>{if(e.data?.channel==='contextshield-request')setTimeout(()=>window.postMessage({channel:'contextshield-response',id:e.data.id,result:{decision:'BLOCK',codes:['MANDATORY_CONTENT_RESTRICTION'],level:'HIGH',findings:[],outgoingText:null,policyVersion:1,source:{application:'unknown',confidence:'UNKNOWN'}}},location.origin),1000);});});
+ await page.goto('/');if(path==='mouse')await page.getByRole('button',{name:'Send to controlled demo'}).click();else if(path==='keyboard')await page.getByTestId('prompt').press('Control+Enter');else await page.locator('form').evaluate((form:HTMLFormElement)=>form.requestSubmit());
+ await expect(page.getByRole('button',{name:'Checking policy…'})).toBeDisabled();await expect(page.getByTestId('response')).toHaveCount(0);await expect(page.getByRole('alert')).toContainText('MANDATORY_CONTENT_RESTRICTION');await expect(page.getByTestId('response')).toHaveCount(0);
+});
+test('sanitized payload is the only payload reaching demo sink',async({page})=>{
+ await page.addInitScript(()=>{window.addEventListener('message',e=>{if(e.data?.channel!=='contextshield-request')return;const clean=e.data.text==='[REDACTED_SECRET]';window.postMessage({channel:'contextshield-response',id:e.data.id,result:{decision:clean?'ALLOW':'SANITIZE',codes:['TEST_ONLY_TRANSPORT'],level:'LOW',findings:[],outgoingText:'[REDACTED_SECRET]',policyVersion:1,source:{application:'notepad',confidence:'INFERRED'}}},location.origin);});});
+ await page.goto('/');await page.getByTestId('prompt').fill('password=synthetic-secret');await page.getByRole('button',{name:'Send to controlled demo'}).click();await expect(page.getByTestId('response')).toContainText('[REDACTED_SECRET]');await expect(page.getByTestId('response')).not.toContainText('synthetic-secret');
+});

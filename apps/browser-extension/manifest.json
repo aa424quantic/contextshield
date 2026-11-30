@@ -1,0 +1,9 @@
+{
+ "manifest_version": 3, "name": "ContextShield AI — Controlled Demo", "version": "0.2.0",
+ "description": "Native policy inspection for the ContextShield controlled demo. Other AI sites are unprotected.",
+ "permissions": ["nativeMessaging"],
+ "background": { "service_worker": "background.js", "type": "module" },
+ "content_scripts": [{ "matches": ["http://localhost:5174/*"], "js": ["content.js"], "run_at": "document_start" }],
+ "action": { "default_popup": "popup.html" },
+ "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'" }
+}

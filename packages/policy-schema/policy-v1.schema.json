@@ -1,0 +1,14 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema", "$id":"urn:contextshield:policy:1", "title":"ContextShield policy v1", "type":"object", "additionalProperties":false,
+ "required":["schemaVersion","id","version","organizationId","scope","createdAt","effectiveAt","expiresAt","administratorId","applications","labels","destinations","unknownSource","allowSanitization","allowCloud","requireLocalAi","forbiddenKeywords","blockedDirectories","patterns"],
+ "properties":{
+  "schemaVersion":{"const":1},"id":{"type":"string","minLength":1,"maxLength":100},"version":{"type":"integer","minimum":0},"organizationId":{"const":"local-demo"},"scope":{"const":"all"},
+  "createdAt":{"type":"string","format":"date-time"},"effectiveAt":{"type":"string","format":"date-time"},"expiresAt":{"type":"string","format":"date-time"},"administratorId":{"type":"string"},
+  "applications":{"type":"object","required":["unknown"],"maxProperties":30,"additionalProperties":{"enum":["LOW","HIGH","STRICT"]}},
+  "labels":{"type":"object","maxProperties":100,"additionalProperties":{"$ref":"#/$defs/decision"}},
+  "destinations":{"type":"array","maxItems":30,"items":{"type":"string","format":"uri"}},
+  "unknownSource":{"$ref":"#/$defs/decision"},"allowSanitization":{"type":"boolean"},"allowCloud":{"type":"boolean"},"requireLocalAi":{"type":"boolean"},
+  "forbiddenKeywords":{"type":"array","maxItems":100,"items":{"type":"string","minLength":1,"maxLength":200}},"blockedDirectories":{"type":"array","maxItems":100,"items":{"type":"string","minLength":1,"maxLength":500}},
+  "patterns":{"type":"array","maxItems":30,"items":{"type":"object","additionalProperties":false,"required":["id","pattern","category","mandatory","block"],"properties":{"id":{"type":"string","minLength":1,"maxLength":80},"pattern":{"type":"string","minLength":1,"maxLength":500},"category":{"type":"string","minLength":1,"maxLength":40},"mandatory":{"type":"boolean"},"block":{"type":"boolean"}}}}
+ },"$defs":{"decision":{"enum":["ALLOW","SANITIZE","REQUIRE_REVIEW","BLOCK"]}}
+}

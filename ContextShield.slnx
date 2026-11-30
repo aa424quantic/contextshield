@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/clients/" />
+  <Folder Name="/clients/windows-agent/">
+    <Project Path="clients/windows-agent/ContextShield.Agent.csproj" />
+  </Folder>
+  <Folder Name="/packages/" />
+  <Folder Name="/packages/detection-engine/">
+    <Project Path="packages/detection-engine/ContextShield.Core.csproj" />
+  </Folder>
+  <Folder Name="/services/" />
+  <Folder Name="/services/policy-server/">
+    <Project Path="services/policy-server/ContextShield.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/core/">
+    <Project Path="tests/core/ContextShield.Tests.csproj" />
+  </Folder>
+</Solution>

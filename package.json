@@ -1,0 +1,38 @@
+{
+  "name": "contextshield-ai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev:admin": "vite --config apps/admin-web/vite.config.ts",
+    "dev:inspector": "vite --config apps/inspector-web/vite.config.ts",
+    "build": "tsc --noEmit && vite build --config apps/admin-web/vite.config.ts && vite build --config apps/inspector-web/vite.config.ts && node scripts/build-extension.mjs",
+    "test": "vitest run",
+    "lint": "eslint apps packages tests --max-warnings=0",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "firebase": "13.4.0"
+  },
+  "devDependencies": {
+    "vite": "8.3.8",
+    "@vitejs/plugin-react": "6.3.0",
+    "typescript": "6.0.3",
+    "@types/react": "19.3.1",
+    "@types/react-dom": "19.3.0",
+    "@types/chrome": "0.3.8",
+    "@types/node": "26.6.6",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "vitest": "5.1.1",
+    "@playwright/test": "1.65.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.15.0",
+    "typescript-eslint": "8.74.0"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "1.14.7"
+  }
+}
